@@ -94,11 +94,12 @@ HTTP/2 401
 
 - STEP 5 の Lambda のログ（STEP 5 の手順 7 のコマンドで表示された行）：
 ```
-10分以上経過したためか、何も表示されませんでした
+2026-12-06T05:31:03.282000+00:00 2026/12/06/[$LATEST]dd4a7e7292d2475d81419604d6a5ad16 Bedrock response: {"output": {"message": {"content": [{"text": "こんにちは！再びお会いできて嬉しいです。今日は何か特別な計画や質問がありますか？お手伝いできることがあれば遠慮なく言ってくださいね。良い一日をお過ごしください！"}], "role": "assistant"}}, "stopReason": "end_turn", "usage": {"inputTokens": 42, "outputTokens": 47, "totalTokens": 89, "cacheReadInputTokenCount": 0, "cacheWriteInputTokenCount": 0}}
+
+2026-12-06T05:31:03.284000+00:00 2026/12/06/[$LATEST]dd4a7e7292d2475d81419604d6a5ad16 REPORT RequestId: 71552d13-d398-421d-ae07-7791e05c9fc1    Duration: 2579.63 ms    Billed Duration: 2904 ms Memory Size: 128 MB     Max Memory Used: 90 MB  Init Duration: 324.01 ms
 ```
 
 - 気づき・疑問：
-- 気づき・疑問：  
 Terraformを使うことで、S3、CloudFront、API Gateway、Lambda、Cognito、Bedrockなど複数のAWSサービスをまとめて構築できることが分かった。また、`terraform plan` で作成されるリソースを事前に確認してからデプロイできる点が安心だと感じた。認証なしでAPIを呼び出すと401 Unauthorizedとなり、Cognitoによるアクセス制御が機能していることも確認できた。一方で、今回の構成では多くのAWSサービスが連携しているため、障害が発生した場合にどのサービスから確認するのが効率的かが気になった。
 
 ## 宿題
